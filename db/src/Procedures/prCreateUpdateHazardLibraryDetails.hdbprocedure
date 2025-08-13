@@ -1,0 +1,38 @@
+PROCEDURE "prCreateUpdateHazardLibraryDetails"(
+     IN  HZLID    INTEGER,        -- Unique Id
+     IN  ISAVE    NVARCHAR(1),    -- Is drafted
+     IN  SUBDT    DATE,           -- Submission Date
+     IN  SUBTM    TIME            -- Submission Time
+ --    OUT OHZLID   INTEGER         -- Out parameter
+ )
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   READS SQL DATA 
+   --AS
+BEGIN
+   
+    -- DECLARE COLUMN_ID INTEGER;
+    -- DECLARE QU NVARCHAR(150);
+    -- DECLARE SEQ NVARCHAR(100);
+
+IF :HZLID = 0 THEN
+   
+    INSERT INTO "ARBDR"."RSM_T_HZLIB"(DTOIS,ISAVE,SUBDT,SUBTM,HZSTS,ISDEL,CRTBY,CRTDT,CRTTM,APRWF,CMPRV,SDBCK)
+                               VALUES(SUBDT,ISAVE,SUBDT,SUBTM,433,'0',SESSION_USER,CURRENT_DATE,CURRENT_TIME,'0','0','0');
+                               
+--      -- Get sequence name for OPCID
+--     SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"' INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'RSM_T_HZLIB' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'HZLID';
+--         QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+--         EXECUTE IMMEDIATE QU INTO OHZLID;                
+        
+ELSE 
+
+    UPDATE "ARBDR"."RSM_T_HZLIB"
+    SET DTOIS=:SUBDT,ISAVE=:ISAVE,SUBDT=:SUBDT,SUBTM=:SUBTM,CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME,SDBCK='0'
+    WHERE HZLID=:HZLID AND ISDEL = '0';
+    
+  --   OHZLID :=:HZLID;
+             
+END IF;
+END

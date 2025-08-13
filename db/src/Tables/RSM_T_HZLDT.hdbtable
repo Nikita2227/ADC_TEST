@@ -1,0 +1,15 @@
+COLUMN TABLE "RSM_T_HZLDT" (
+    HZDID BIGINT PRIMARY KEY   COMMENT 'Unique Id',
+    HZLID INTEGER  COMMENT 'Hazard Library Id', 
+    HZCAT SMALLINT  COMMENT 'Hazard Category', 
+    LIKHD SMALLINT  COMMENT 'Likelihood', 
+    SEVTY SMALLINT  COMMENT 'Severity',
+    RSKLV NVARCHAR(30) COMMENT 'Risk Level',
+    ISDEL NVARCHAR(1) COMMENT 'Is delete', 
+    CRTBY NVARCHAR(30) COMMENT 'Created By', 
+    CRTDT DATE  COMMENT 'Created Date',
+    CRTTM TIME  COMMENT 'Created Time',
+    CHNBY NVARCHAR(30) COMMENT 'Changed By', 
+    CHNDT DATE  COMMENT 'Changed Date',
+    CHNTM TIME  COMMENT 'Changed Time'
+);
