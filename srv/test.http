@@ -1,0 +1,9 @@
+POST http://localhost:4004/odata/v4/risk-management/createUpdateHazardsLibrary
+Content-Type: application/json
+
+{
+    "D4OXYPALUYAIDNSO": "{\"HazardsLibrary\":{\"HZLID\":0,\"ISAVE\":\"0\",\"SUBDT\":\"2025-07-23\",\"SUBTM\":\"18:13:32\"}}"
+	
+}	
+
+
