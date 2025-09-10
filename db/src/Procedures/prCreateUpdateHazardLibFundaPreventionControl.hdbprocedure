@@ -1,0 +1,27 @@
+PROCEDURE "prCreateUpdateHazardLibFundaPreventionControl"(
+
+     IN  FPCID   INTEGER,         -- Unique Id
+     IN  HZLID   INTEGER,         -- Hazard Lib Main Id
+     IN  HZDID   INTEGER,         -- Hazard details id (Array)
+     IN  FPCMS   NVARCHAR(250)    -- The Fundamental Prevention Control Measures
+ )
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   --DEFAULT SCHEMA <default_schema_name>
+   --READS SQL DATA 
+   AS
+BEGIN
+
+IF :FPCID = 0 THEN 
+
+     INSERT INTO "RSM_T_HZFPC"(HZLID,HZDID,FPCMS,ISDEL,CRTBY,CRTDT,CRTTM)
+                                VALUES(HZLID,HZDID,FPCMS,'0','SLS1270',CURRENT_DATE,CURRENT_TIME);
+                                
+ELSE
+
+     UPDATE "RSM_T_HZFPC"
+     SET FPCMS=:FPCMS,CHNBY='SLS1270',CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME
+     WHERE FPCID=:FPCID AND HZLID=:HZLID AND HZDID=:HZDID AND ISDEL = '0';
+     
+END IF;   
+END;

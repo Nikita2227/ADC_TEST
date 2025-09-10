@@ -1,0 +1,14 @@
+COLUMN TABLE "RSM_T_HZFPC" (
+    "FPCID" BIGINT  GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1) COMMENT 'Unique Id', 
+    "HZLID" INTEGER  COMMENT 'Hazard Library Id',
+    "HZDID" INTEGER  COMMENT 'Hazard details array Id',
+    "FPCMS" NVARCHAR(250) COMMENT 'The Fundamental Prevention Control Measures',
+    "ISDEL" NVARCHAR(1) COMMENT 'Is delete', 
+    "CRTBY" NVARCHAR(30) COMMENT 'Created By',
+    "CRTDT" DATE  COMMENT 'Created Date',
+    "CRTTM" TIME  COMMENT 'Created Time',
+    "CHNBY" NVARCHAR(30) COMMENT 'Changed By',
+    "CHNDT" DATE  COMMENT 'Changed Date',
+    "CHNTM" TIME  COMMENT 'Changed Time',
+    PRIMARY KEY ("FPCID")) UNLOAD PRIORITY 5  AUTO MERGE
+;
